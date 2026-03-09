@@ -1,12 +1,7 @@
-/*
-  - useState([]) -> aqui guardaremos los productos
-  - useEffect([]) -> se ejecuta una sola vez al cargar la pagina
-  - fetch(url) -> llama a la API 
-  - .then() -> convierte la respuesta en JSON
-  - setProducts(data) -> guarda los productos en el estado
-*/
+
 import { useEffect, useState } from "react";
-export default function Products() {
+import ProductCard from "../components/ProductCard";
+export default function Products({onAddToCart}) {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
@@ -45,4 +40,12 @@ export default function Products() {
   - line-clamp-2 corta textos muy largos -> Ver mas Leer mas 
   - gap agrega espacios a sus hijos
   - object-contain mantiene la proporcion de las imagenes
+*/
+
+/*
+  - useState([]) -> aqui guardaremos los productos
+  - useEffect([]) -> se ejecuta una sola vez al cargar la pagina
+  - fetch(url) -> llama a la API 
+  - .then() -> convierte la respuesta en JSON
+  - setProducts(data) -> guarda los productos en el estado
 */

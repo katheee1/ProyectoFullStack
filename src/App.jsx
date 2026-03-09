@@ -6,10 +6,14 @@ import MainLayout from "./components/layout/MainLayout";
 import Home from "./screens/Home";
 import Products from "./screens/Products";
 import Contact from "./screens/Contact";
+import Toast from "./components/ui/Toast"
 
 export default function App() {
   // Carrito sea global 
   const [cart, setCart] = useState([]);
+
+  //estado para la notificacion 
+  const [toast, setToast] = useState("");
 
   // Estado para la notificacion 
   const showToast = (text) => {
@@ -29,11 +33,15 @@ export default function App() {
     <BrowserRouter> 
       <MainLayout cartCount={cart.length}>
         <Routes>
-          <Route path="/" element={<Home />} />
 
-          {/* Le enviamos la funcion onAddToCart a products */}
-          <Route path="/products" element={<Products onAddToCart={handleAddToCart} />} />
+          {/* Rutas que si llevan el navbar y el footer*/}
+          <Route element={<MainLayout cartCount={cart.length}/>}>
+            <Route path="/" element={<Home />} />
+            {/* Le enviamos la funcion onAddToCart a products */}
+            <Route path="/products" element={<Products onAddToCart={handleAddToCart} />} />
+          </Route>
 
+          {/* Rutas que no llevan el Navbar ni Footer en Contacto */}
           <Route path="/contact" element={<Contact />} />
         </Routes>
         {/* Notificacion visible solo cuando toast tiene texto */}

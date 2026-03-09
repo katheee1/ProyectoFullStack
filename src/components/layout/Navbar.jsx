@@ -83,7 +83,7 @@ export default function Navbar({cartCount}) {
           {/* Carrito en móvil */}
           <div className="flex items-center text-lg space-x-3">
             <FaShoppingCart className="text-2xl" />
-            <span>Carrito: 0</span>
+            <span>Carrito: {cartCount}</span>
           </div>
         </div>
       )}
