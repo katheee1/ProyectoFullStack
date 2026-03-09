@@ -1,5 +1,3 @@
-
-
  src/
  ├── components/
  │    ├── layout/
@@ -16,3 +14,14 @@
  ├── App.jsx
  ├── main.jsx
  └── index.css
+
+
+npm install -D tailwindcss @taolwindcss/vite
+
+react-router-dom
+react-icons
+
+npm i 
+
+
+
