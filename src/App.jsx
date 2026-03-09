@@ -30,23 +30,20 @@ export default function App() {
 
 
   return (
-    <BrowserRouter> 
-      <MainLayout cartCount={cart.length}>
-        <Routes>
+    <BrowserRouter>
+      <Routes>
+        {/* El Layout es el padre de las rutas que llevan Navbar/Footer */}
+        <Route element={<MainLayout cartCount={cart.length} />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/products" element={<Products onAddToCart={handleAddToCart} />} />
+        </Route>
 
-          {/* Rutas que si llevan el navbar y el footer*/}
-          <Route element={<MainLayout cartCount={cart.length}/>}>
-            <Route path="/" element={<Home />} />
-            {/* Le enviamos la funcion onAddToCart a products */}
-            <Route path="/products" element={<Products onAddToCart={handleAddToCart} />} />
-          </Route>
+        {/* Contacto queda fuera porque no quieres que lleve el Layout */}
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
 
-          {/* Rutas que no llevan el Navbar ni Footer en Contacto */}
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-        {/* Notificacion visible solo cuando toast tiene texto */}
-        {toast && <Toast message={toast}/>}
-      </MainLayout>
+      {/* El Toast fuera de Routes para que se superponga a todo */}
+      {toast && <Toast message={toast} />}
     </BrowserRouter>
   );
 }
